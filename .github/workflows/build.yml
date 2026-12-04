@@ -1,4 +1,5 @@
 name: Build Geode Mod
+uses: geode-sdk/build-mod@main
 
 on:
   push:
