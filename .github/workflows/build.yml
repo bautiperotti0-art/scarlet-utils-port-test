@@ -1,4 +1,4 @@
-name: Build Mod
+name: Build Geode Mod
 
 on:
   push:
@@ -8,13 +8,19 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-android:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           submodules: recursive
 
-      - name: Build Geode Mod
-        uses: geode-sdk/build-mod@main
+      - name: Install Geode CLI
+        run: |
+          curl -sSL https://geode-sdk.org/install-cli.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          geode --version
+
+      - name: Build mod
+        run: geode build --platform android
